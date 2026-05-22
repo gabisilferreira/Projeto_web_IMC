@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto IMC</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="tabela">
+        <h1>Calculador de IMC</h1>
+
+        <div class="inputs">
+            <label for="peso">Digite seu peso:</label>
+            <input type="number" name="peso" id="peso" step="any" required placeholder="0.00">
+
+            <label for="altura">Digite sua altura:</label>
+            <input type="number" name="altura" id="altura" step="any" required placeholder="0.00">
+
+            <button type="button" onclick="calcular()">Calcular</button>
+            <button type="reset" onclick="limparResultado()">Limpar</button>
+        </div>
+        <div class="resultadoIMC"></div>
+        <div class="resultado"></div>
+    </div>
+    <script>
+        function limparResultado(){
+         
+            document.getElementById("altura").value = "";
+            document.getElementById("peso").value = "";
+            document.querySelector(".resultado").innerHTML = "";
+            document.querySelector(".resultadoIMC").innerHTML ="";
+
+        }
+
+        function calcular(){
+            var peso = document.getElementById("peso").value;
+            var altura = document.getElementById("altura").value;
+
+            
+
+            //transformando em valores númericos
+
+            peso= parseFloat(peso);
+            altura = parseFloat(altura);
+            
+            // calculo
+            var imc = peso / (altura * altura);
+            
+             document.querySelector(".resultadoIMC").style.display = "block";
+             document.querySelector(".resultado").style.display = "block";
+
+             document.querySelector(".resultadoIMC").innerHTML =
+                "O valor do IMC é " + imc.toFixed(2);
+            
+            document.querySelector(".resultadoIMC").innerHTML =
+             "O valor do IMC é " + imc.toFixed(2);
+
+            if (imc < 18.5){
+                document.querySelector(".resultado").innerHTML =
+                "Você está abaixo do peso.";
+            } else if (imc < 25){
+                document.querySelector(".resultado").innerHTML =
+                "Você está com o peso normal.";
+            } else if (imc < 30){
+                document.querySelector(".resultado").innerHTML =
+                "Você está com sobrepeso.";
+            } else{
+                 document.querySelector(".resultado").innerHTML =
+                "Você está com obesidade.";
+            }
+        }
+        
+    </script>
+</body>
+</html>
